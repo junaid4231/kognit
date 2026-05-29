@@ -1,10 +1,10 @@
 {
-  "name": "kognit",
+  "name": "kognit-cli",
   "version": "1.0.0",
   "description": "AI Developer Project Memory Engine & MCP Server (Cursor, Claude Code, Windsurf)",
   "main": "src/scanner.js",
   "bin": {
-    "kognit": "bin/kognit.js"
+    "kognit-cli": "bin/kognit.js"
   },
   "scripts": {
     "start": "node bin/kognit.js"

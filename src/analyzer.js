@@ -203,9 +203,10 @@ RULES — NEVER VIOLATE THESE:
 2. Every string must reference ACTUAL code you saw in the snippets. Name real functions, classes, decorators, file paths.
 3. FORBIDDEN generic phrases: "familiarity with", "makes the code easier", "this library is important", "separation of concerns", "it is important to understand". If you write any of these, your output is rejected.
 4. FORBIDDEN vague descriptions: do not say what a folder "contains" — say what it DOES and HOW.
-5. For whatToKnowBeforeCoding: each item must be an actionable rule starting with a verb or naming a specific pattern. Bad: "The app uses SQLAlchemy". Good: "All DB sessions are injected via get_db() FastAPI dependency — never instantiate Session directly in route handlers; session lifecycle is managed by context manager in db/client.py".
+5. For whatToKnowBeforeCoding: each item must be an actionable warning or gotcha. It MUST NOT duplicate ANY content from keyConventions. Bad: "The app uses SQLAlchemy". Good: "All DB sessions are injected via get_db() FastAPI dependency — never instantiate Session directly in route handlers; session lifecycle is managed by context manager in db/client.py".
 6. For topics.patterns: list actual identifiers you saw — function names, class names, decorator names, variable names.
-7. NEVER write conventions or rules about basic language syntax (like 'use async/await', 'use destructuring', 'use let/const'). Your rules MUST be about architecture, data flow, budgets, error handling patterns, or state management specific to this exact codebase!`;
+7. NEVER write conventions or rules about basic language syntax (like 'use async/await', 'use destructuring', 'use let/const'). Your rules MUST be about architecture, data flow, budgets, error handling patterns, or state management specific to this exact codebase!
+8. keyConventions should list expected standard rules. whatToKnowBeforeCoding should list unexpected gotchas and warnings. DO NOT REPEAT YOURSELF across these two sections.`;
 
   // User instructions
   const userPrompt = `Analyze this codebase and return a JSON object with EXACTLY these two top-level keys: "analysis" and "topics".
@@ -223,13 +224,13 @@ Every sentence must pass this test: could a developer COPY THIS RULE into a codi
   "projectOverview": "2-3 sentences. Name specific features, CLI commands, API endpoints, or integrations you saw in the code.",
   "architectureStyle": "Pattern name + one-sentence description naming which files call which. e.g. Layered Architecture — routes/* call services/* call db/client.py; no route imports db directly.",
   "keyConventions": [
-    "Convention — concrete code example from THIS project — consequence if violated"
+    "Coding rules and standards (e.g. naming, architecture patterns). Must be completely DIFFERENT from whatToKnowBeforeCoding."
   ],
   "folderRoles": [
     { "folder": "actual/path", "role": "What this folder's files DO — name 1-2 actual files or functions inside" }
   ],
   "whatToKnowBeforeCoding": [
-    "Rule — Example — Why it matters. Must be actionable. Must name actual code elements."
+    "Gotchas, warnings, and hidden traps (e.g. missing this breaks X). Must be completely DIFFERENT from keyConventions."
   ],
   "suggestedImprovements": [
     "Specific improvement referencing an actual gap or pattern you observed in the code."

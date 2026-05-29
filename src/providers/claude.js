@@ -8,7 +8,7 @@ class ClaudeProvider extends BaseProvider {
         'No API key found for Claude.\n' +
         '  Get a key at: https://console.anthropic.com/settings/keys\n' +
         '  Then run: export KOGNIT_API_KEY=your_key_here\n' +
-        '  Or pass inline: npx kognit analyze --provider claude --key sk-ant-...'
+        '  Or pass inline: npx kognit-cli analyze --provider claude --key sk-ant-...'
       );
     }
 

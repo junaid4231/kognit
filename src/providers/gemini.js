@@ -8,7 +8,7 @@ class GeminiProvider extends BaseProvider {
         'No API key found for Gemini.\n' +
         '  Get a free key at: https://aistudio.google.com/app/apikey\n' +
         '  Then run: export KOGNIT_API_KEY=your_key_here\n' +
-        '  Or pass inline: npx kognit analyze --provider gemini --key AIza...'
+        '  Or pass inline: npx kognit-cli analyze --provider gemini --key AIza...'
       );
     }
 

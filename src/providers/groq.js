@@ -8,7 +8,7 @@ class GroqProvider extends BaseProvider {
         'No API key found for Groq.\n' +
         '  Get a free key at: https://console.groq.com/keys\n' +
         '  Then run: export KOGNIT_API_KEY=your_key_here\n' +
-        '  Or pass inline: npx kognit analyze --key gsk_...'
+        '  Or pass inline: npx kognit-cli analyze --key gsk_...'
       );
     }
 

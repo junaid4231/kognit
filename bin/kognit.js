@@ -76,11 +76,11 @@ function printHelp() {
 🧠 kognit — AI Developer Project Memory Engine
 
 Usage:
-  npx kognit analyze [dir]   Scans codebase, maps dependencies, writes MEMORY.md & memory.json
-  npx kognit serve [dir]     Starts local MCP server for Claude Code / Cursor / Windsurf
-  npx kognit status [dir]    Shows freshness and stats of existing memory.json
-  npx kognit decision <desc> Creates an Architecture Decision Record (ADR)
-  npx kognit --help          Shows this guide
+  npx kognit-cli analyze [dir]   Scans codebase, maps dependencies, writes MEMORY.md & memory.json
+  npx kognit-cli serve [dir]     Starts local MCP server for Claude Code / Cursor / Windsurf
+  npx kognit-cli status [dir]    Shows freshness and stats of existing memory.json
+  npx kognit-cli decision <desc> Creates an Architecture Decision Record (ADR)
+  npx kognit-cli --help          Shows this guide
 
 Options:
   --force              Re-analyze even if memory.json was generated recently
@@ -90,13 +90,13 @@ Options:
   --model <name>       Model name override for Ollama
 
 Examples:
-  npx kognit analyze                        # Analyze current directory
-  npx kognit analyze ./my-project           # Analyze a specific path
-  npx kognit analyze --provider claude      # Use Claude instead of Groq
-  npx kognit analyze --force                # Force re-analyze even if memory is fresh
-  npx kognit serve                          # Start MCP server in current dir
-  npx kognit status                         # Check how stale your memory.json is
-  npx kognit decision "Use Redis for cache" # Create an ADR
+  npx kognit-cli analyze                        # Analyze current directory
+  npx kognit-cli analyze ./my-project           # Analyze a specific path
+  npx kognit-cli analyze --provider claude      # Use Claude instead of Groq
+  npx kognit-cli analyze --force                # Force re-analyze even if memory is fresh
+  npx kognit-cli serve                          # Start MCP server in current dir
+  npx kognit-cli status                         # Check how stale your memory.json is
+  npx kognit-cli decision "Use Redis for cache" # Create an ADR
 `);
 }
 
@@ -107,7 +107,7 @@ async function runStatus(targetDir) {
 
   if (!fs.existsSync(memoryJsonPath)) {
     console.error(`\n❌ No memory.json found in: ${targetDir}`);
-    console.error(`   Run 'npx kognit analyze' first.\n`);
+    console.error(`   Run 'npx kognit-cli analyze' first.\n`);
     process.exit(1);
   }
 
@@ -116,7 +116,7 @@ async function runStatus(targetDir) {
     memory = JSON.parse(fs.readFileSync(memoryJsonPath, 'utf8'));
   } catch (e) {
     console.error(`\n❌ memory.json is corrupted: ${e.message}`);
-    console.error(`   Delete it and run 'npx kognit analyze' to regenerate.\n`);
+    console.error(`   Delete it and run 'npx kognit-cli analyze' to regenerate.\n`);
     process.exit(1);
   }
 
@@ -158,7 +158,7 @@ ${freshnessIcon} Freshness:  ${freshnessLabel}
    Memory version:       v${meta.kognitVersion || '?'}
 
 🚀 To refresh:
-   npx kognit analyze
+   npx kognit-cli analyze
 `);
 }
 
@@ -169,7 +169,7 @@ async function runServe(targetDir, config) {
 
   if (!fs.existsSync(memoryJsonPath)) {
     console.error(`\n❌ No memory.json found in: ${targetDir}`);
-    console.error(`   Run 'npx kognit analyze' first to generate project memory.\n`);
+    console.error(`   Run 'npx kognit-cli analyze' first to generate project memory.\n`);
     process.exit(1);
   }
 
@@ -178,7 +178,7 @@ async function runServe(targetDir, config) {
     memory = JSON.parse(fs.readFileSync(memoryJsonPath, 'utf8'));
   } catch (e) {
     console.error(`\n❌ memory.json is corrupted and cannot be parsed: ${e.message}`);
-    console.error(`   Delete it and run 'npx kognit analyze' to regenerate.\n`);
+    console.error(`   Delete it and run 'npx kognit-cli analyze' to regenerate.\n`);
     process.exit(1);
   }
 
@@ -188,7 +188,7 @@ async function runServe(targetDir, config) {
   if (memory.meta?.generatedAt) {
     const diffDays = Math.floor((Date.now() - new Date(memory.meta.generatedAt).getTime()) / 86_400_000);
     if (diffDays >= 7) {
-      console.warn(`\n⚠️  memory.json is ${diffDays} days old. Consider running 'npx kognit analyze' to refresh.\n`);
+      console.warn(`\n⚠️  memory.json is ${diffDays} days old. Consider running 'npx kognit-cli analyze' to refresh.\n`);
     }
   }
 
@@ -259,7 +259,7 @@ async function runAnalyze(targetDir, config, flags) {
         if (diffMs < 60 * 60 * 1000) { // less than 1 hour old
           const age = formatAge(generatedAt);
           console.log(`\n⚡ memory.json was generated ${age}. Skipping re-analysis.`);
-          console.log(`   Use --force to re-analyze anyway: npx kognit analyze --force\n`);
+          console.log(`   Use --force to re-analyze anyway: npx kognit-cli analyze --force\n`);
           return;
         }
         // Older than 1 hour — show age as context, then proceed
@@ -342,7 +342,7 @@ async function runAnalyze(targetDir, config, flags) {
 async function runDecision(description, targetDir, config) {
   if (!description) {
     console.error('\n❌ Please provide a description of the decision.');
-    console.error('   Usage: npx kognit decision "Use Redis for session caching"\n');
+    console.error('   Usage: npx kognit-cli decision "Use Redis for session caching"\n');
     process.exit(1);
   }
 
