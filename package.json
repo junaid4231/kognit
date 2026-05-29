@@ -1,0 +1,23 @@
+{
+  "name": "kognit",
+  "version": "1.0.0",
+  "description": "AI Developer Project Memory Engine & MCP Server (Cursor, Claude Code, Windsurf)",
+  "main": "src/scanner.js",
+  "bin": {
+    "kognit": "bin/kognit.js"
+  },
+  "scripts": {
+    "start": "node bin/kognit.js"
+  },
+  "keywords": [
+    "mcp",
+    "ai",
+    "claude",
+    "cursor",
+    "devtools",
+    "architecture",
+    "memory"
+  ],
+  "author": "junaid4231",
+  "license": "MIT"
+}
